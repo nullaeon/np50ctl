@@ -1,0 +1,2 @@
+[console_scripts]
+np50ctl = np50ctl.cli:main

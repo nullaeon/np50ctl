@@ -1,0 +1,30 @@
+# Systemd USER unit for np50ctl daemon.
+#
+# Install:
+#   cp np50ctl.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now np50ctl.service
+#
+# Status / logs:
+#   systemctl --user status np50ctl
+#   journalctl --user -u np50ctl -f
+#
+# Stop:
+#   systemctl --user stop np50ctl
+#
+# Assumes `np50ctl` is on $PATH for the user — installed via `pip install -e .`,
+# `pipx install np50ctl`, or symlinked into ~/.local/bin.
+
+[Unit]
+Description=HYTE NP50 Nexus Portal control daemon
+Documentation=https://hackmd.io/3X_ojT77Sr-sLt5Fo2CYMQ
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/np50ctl daemon run
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

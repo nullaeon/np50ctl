@@ -1,0 +1,16 @@
+# /etc/udev/rules.d/99-np50.rules
+#
+# Grant non-root users access to the HYTE NP50 Nexus Portal so np50ctl can
+# perform libusb transfers without sudo.
+#
+# Install:
+#   sudo cp 99-np50.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# Then unplug and replug the NP50.
+#
+# Verify with:
+#   ls -l /dev/bus/usb/<bus>/<dev>
+# The device node should be owned by a group your user belongs to (e.g. plugdev)
+# or be world-accessible via uaccess.
+#
+SUBSYSTEM=="usb", ATTRS{idVendor}=="3402", ATTRS{idProduct}=="0901", MODE="0660", TAG+="uaccess", GROUP="plugdev"
